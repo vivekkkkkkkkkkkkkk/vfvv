@@ -1,0 +1,270 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Raina ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ffb6c1, #ffc0cb);
+  color: #5a2a2a;
+}
+
+.container {
+  max-width: 420px;
+  margin: auto;
+  padding: 15px;
+}
+
+h1 {
+  font-family: 'Pacifico', cursive;
+  text-align: center;
+  color: #ff4d6d;
+}
+
+/* PHOTO */
+.photo-section {
+  text-align: center;
+  margin: 10px 0;
+}
+
+.photo-section img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #ff4d6d;
+  filter: blur(5px);
+  transition: 0.6s;
+}
+
+.photo-section img:hover {
+  filter: blur(0);
+}
+
+.photo-text {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #ff4d6d;
+}
+
+/* BUTTON */
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 25px;
+  background: #ff4d6d;
+  color: white;
+  font-size: 16px;
+}
+
+/* CHAT */
+.chat-box {
+  background: #fff0f5;
+  border-radius: 15px;
+  padding: 10px;
+  height: 250px;
+  overflow-y: auto;
+}
+
+.msg {
+  padding: 10px;
+  margin: 5px 0;
+  border-radius: 12px;
+  max-width: 75%;
+}
+
+.me {
+  background: #ff4d6d;
+  color: white;
+  margin-left: auto;
+}
+
+/* GAME */
+#gameArea {
+  width: 100%;
+  height: 250px;
+  background: #fff0f5;
+  border-radius: 15px;
+  position: relative;
+  overflow: hidden;
+}
+
+.heart {
+  position: absolute;
+  font-size: 22px;
+}
+
+.score {
+  text-align: center;
+  margin-top: 8px;
+}
+
+#final {
+  text-align: center;
+  font-weight: bold;
+  margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Hey Raina 💖</h1>
+
+<!-- PHOTO -->
+<div class="photo-section">
+  <img id="slide" src="C:\Users\s\Desktop\hashi\raina1.jpeg">
+  <p class="photo-text">My favorite person ❤️</p>
+</div>
+
+<p style="text-align:center;">I made this for you… just read it okay? ❤️</p>
+
+<!-- CHAT -->
+<h3>💬 Our Chat</h3>
+<div class="chat-box" id="chat"></div>
+<button onclick="startChat()">Start Chat</button>
+
+<!-- GAME -->
+<h3>🎮 Catch My Love</h3>
+<div id="gameArea"></div>
+<div class="score">Score: <span id="score">0</span></div>
+<button onclick="startGame()">Start Game</button>
+
+<!-- FINAL -->
+<h3>💖 One Last Thing</h3>
+<p style="text-align:center;">Will you stop overthinking and let me love you?</p>
+<button onclick="yesLove()">Yes 🥺</button>
+<button id="noBtn" onmouseover="moveNo()">No 😤</button>
+
+<p id="final"></p>
+
+</div>
+
+<!-- MUSIC -->
+<audio id="bgMusic" autoplay loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* FORCE MUSIC PLAY */
+const music = document.getElementById("bgMusic");
+
+window.onload = () => {
+  music.play().catch(() => {});
+};
+
+/* Play on first click anywhere (guaranteed) */
+document.addEventListener("click", () => {
+  music.play();
+}, { once: true });
+
+/* PHOTO SLIDESHOW */
+const photos = ["raina1.jpg", "raina2.jpg", "raina3.jpg"];
+let index = 0;
+
+setInterval(() => {
+  index = (index + 1) % photos.length;
+  document.getElementById("slide").src = photos[index];
+}, 2000);
+
+/* CHAT */
+const messages = [
+  "Hey Raina...",
+  "I feel like you think I'm bored of you 😔",
+  "But I'm not at all.",
+  "You mean a lot to me ❤️",
+  "More than I say sometimes.",
+  "So please don't think that way 😌"
+];
+
+function startChat() {
+  const chat = document.getElementById("chat");
+  chat.innerHTML = "";
+  let i = 0;
+
+  let interval = setInterval(() => {
+    if (i >= messages.length) {
+      clearInterval(interval);
+      return;
+    }
+
+    let msg = document.createElement("div");
+    msg.className = "msg me";
+    msg.innerText = messages[i];
+    chat.appendChild(msg);
+    chat.scrollTop = chat.scrollHeight;
+
+    i++;
+  }, 1200);
+}
+
+/* GAME */
+let score = 0;
+let gameRunning = false;
+
+function startGame() {
+  if (gameRunning) return;
+  gameRunning = true;
+
+  score = 0;
+  document.getElementById("score").innerText = score;
+
+  setInterval(() => {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = "💖";
+    heart.style.left = Math.random() * 90 + "%";
+    heart.style.top = "0px";
+
+    document.getElementById("gameArea").appendChild(heart);
+
+    let fall = setInterval(() => {
+      heart.style.top = (heart.offsetTop + 4) + "px;
+
+      if (heart.offsetTop > 230) {
+        heart.remove();
+        clearInterval(fall);
+      }
+    }, 40);
+
+    heart.onclick = () => {
+      score++;
+      document.getElementById("score").innerText = score;
+      heart.remove();
+      clearInterval(fall);
+    };
+
+  }, 900);
+}
+
+/* NO BUTTON */
+function moveNo() {
+  let btn = document.getElementById("noBtn");
+  btn.style.position = "absolute";
+  btn.style.left = Math.random() * 80 + "%";
+  btn.style.top = Math.random() * 80 + "%";
+}
+
+/* FINAL */
+function yesLove() {
+  document.getElementById("final").innerText =
+    "Good 😌 I'm not going anywhere ❤️";
+}
+
+</script>
+
+</body>
+</html>
+```
